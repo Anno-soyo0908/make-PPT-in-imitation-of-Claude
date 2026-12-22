@@ -1,0 +1,4 @@
+interface:
+  display_name: "CineDeck"
+  short_description: "Create interactive HTML presentations with offline delivery"
+  default_prompt: "使用 $cinedeck 制作原创交互式 HTML 演示，完成浏览器审查并交付离线文件和源码。"

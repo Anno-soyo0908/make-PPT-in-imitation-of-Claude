@@ -1,0 +1,315 @@
+{
+  "schemaVersion": "1.0",
+  "title": "纸的跨度",
+  "subtitle": "FORM FOLLOWS A FOLD / 形态实验室",
+  "seed": 218,
+  "scenes": [
+    {
+      "id": "crease",
+      "visual": "paper",
+      "study": 0,
+      "theme": "light",
+      "layout": "left",
+      "eyebrow": "01 / 一道折痕",
+      "title": "一张纸，\n能走多远？",
+      "description": "从柔软的平面开始，沿同一张网格折出起伏。形态改变，空间也随之改变。",
+      "notes": "原创建筑形态概念演示。保持顶点和三角面连接，纸面连续形成折纹。这里展示几何变化，不计算材料刚度或承载力。",
+      "transition": {
+        "type": "match",
+        "durationMs": 1500
+      },
+      "grade": {
+        "bloom": 0.04,
+        "vignette": 0.1,
+        "exposure": 0.86,
+        "aperture": 0
+      },
+      "cameraPath": "spline",
+      "camera": [
+        {
+          "atMs": 0,
+          "position": [
+            12,
+            10,
+            17
+          ],
+          "target": [
+            0,
+            0.45,
+            0
+          ],
+          "fov": 38
+        },
+        {
+          "atMs": 2600,
+          "position": [
+            8,
+            4.2,
+            11
+          ],
+          "target": [
+            0,
+            0.45,
+            0
+          ],
+          "fov": 38
+        },
+        {
+          "atMs": 5200,
+          "position": [
+            6.3,
+            2.8,
+            9
+          ],
+          "target": [
+            0,
+            0.45,
+            0
+          ],
+          "fov": 38
+        }
+      ],
+      "beats": [
+        {
+          "id": "question",
+          "label": "平面",
+          "atMs": 0,
+          "holdMs": 2400,
+          "text": "同一张纸 · 同一组顶点 · 从平面开始"
+        },
+        {
+          "id": "folding",
+          "label": "折叠",
+          "atMs": 2600,
+          "holdMs": 2800,
+          "text": "沿着蓝图看过去，平面的刻线逐道折成山脊。",
+          "copy": {
+            "title": "一道折痕，\n接着一道。"
+          }
+        },
+        {
+          "id": "pleat",
+          "label": "折纹",
+          "atMs": 5200,
+          "holdMs": 2800,
+          "text": "没有更换模型，9,425 个顶点始终保持对应。",
+          "copy": {
+            "title": "改变的，\n是剖面。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "span",
+      "visual": "paper",
+      "study": 1,
+      "theme": "light",
+      "layout": "left",
+      "eyebrow": "02 / 从折纹到拱",
+      "title": "如果再\n弯一次呢？",
+      "description": "镜头降到纸面下方。追踪朱砂色剖面，观察同一张网格如何拱起，把空白变成可以进入的空间。",
+      "notes": "同一 UV 参数域的折纹到拱面变形，跨场景沿用当前顶点位置和镜头。形变允许拉伸，不是等距折纸模拟。红线是截面示意，不代表内力分布。",
+      "transition": {
+        "type": "match",
+        "durationMs": 1700
+      },
+      "grade": {
+        "bloom": 0.04,
+        "vignette": 0.1,
+        "exposure": 0.86,
+        "aperture": 0
+      },
+      "cameraPath": "spline",
+      "camera": [
+        {
+          "atMs": 0,
+          "position": [
+            6.3,
+            2.8,
+            9
+          ],
+          "target": [
+            0,
+            1.1,
+            0
+          ],
+          "fov": 41
+        },
+        {
+          "atMs": 2900,
+          "position": [
+            4.8,
+            1.45,
+            9.5
+          ],
+          "target": [
+            0,
+            1.1,
+            0
+          ],
+          "fov": 41
+        },
+        {
+          "atMs": 5800,
+          "position": [
+            3.5,
+            1.7,
+            8.8
+          ],
+          "target": [
+            0,
+            1.1,
+            0
+          ],
+          "fov": 41
+        }
+      ],
+      "beats": [
+        {
+          "id": "same-sheet",
+          "label": "延续",
+          "atMs": 0,
+          "holdMs": 2400,
+          "text": "折痕留在原处，连续的网格继续弯曲。"
+        },
+        {
+          "id": "section",
+          "label": "剖面",
+          "atMs": 2900,
+          "holdMs": 2800,
+          "text": "看朱砂色截面，追踪同一排顶点怎样升起。",
+          "copy": {
+            "title": "一条线，\n撑开空间。"
+          }
+        },
+        {
+          "id": "arch",
+          "label": "拱起",
+          "atMs": 5800,
+          "holdMs": 2800,
+          "text": "从表面的起伏，走向整体的跨度。",
+          "copy": {
+            "title": "纸的下面，\n有了可能。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "inhabit",
+      "visual": "paper",
+      "study": 2,
+      "theme": "light",
+      "layout": "left",
+      "eyebrow": "03 / 把空间交还给人",
+      "title": "空间，\n因人而完整。",
+      "description": "拱面向两个方向舒展，成为一座小小的公共屋盖。拖动形态进度观察变化，调整屋盖高度比较下方空间。",
+      "notes": "人物从拱面阶段开始提供比例参照。交互控制拱面与双向曲面之间的几何权重，100% 为设计终态。没有有限元、风荷载、建筑规范或真实纸张力学计算。",
+      "transition": {
+        "type": "match",
+        "durationMs": 1800
+      },
+      "grade": {
+        "bloom": 0.04,
+        "vignette": 0.1,
+        "exposure": 0.86,
+        "aperture": 0
+      },
+      "cameraPath": "spline",
+      "parameterRevealMs": 0,
+      "parameters": [
+        {
+          "id": "rise",
+          "label": "屋盖高度",
+          "min": 40,
+          "max": 130,
+          "step": 1,
+          "default": 100,
+          "unit": "%"
+        }
+      ],
+      "camera": [
+        {
+          "atMs": 0,
+          "position": [
+            3.5,
+            1.7,
+            8.8
+          ],
+          "target": [
+            0,
+            1.1,
+            0
+          ],
+          "fov": 38
+        },
+        {
+          "atMs": 3000,
+          "position": [
+            1.8,
+            1.5,
+            8.2
+          ],
+          "target": [
+            0,
+            1.1,
+            0
+          ],
+          "fov": 38
+        },
+        {
+          "atMs": 6000,
+          "position": [
+            10,
+            6.3,
+            13
+          ],
+          "target": [
+            0,
+            1.1,
+            0
+          ],
+          "fov": 38
+        }
+      ],
+      "beats": [
+        {
+          "id": "opening",
+          "label": "展开",
+          "atMs": 0,
+          "holdMs": 2400,
+          "text": "从单向拱面，向双向曲面连续过渡。"
+        },
+        {
+          "id": "people",
+          "label": "尺度",
+          "atMs": 3000,
+          "holdMs": 2800,
+          "text": "在低机位中看见人物与座椅，再退远观察完整屋盖。",
+          "copy": {
+            "title": "形态之后，\n是生活。"
+          }
+        },
+        {
+          "id": "answer",
+          "label": "探索",
+          "atMs": 6000,
+          "holdMs": 10000,
+          "text": "形态滑条可停在任意中间状态，屋盖高度可独立调整；点击画面继续。",
+          "copy": {
+            "title": "一张纸，\n让相遇发生。"
+          }
+        }
+      ]
+    }
+  ],
+  "interaction": {
+    "startScreen": false,
+    "advanceOnClick": true,
+    "manual": true,
+    "controls": "compact",
+    "clickSound": true,
+    "orbit": true,
+    "scrubLabel": "形态",
+    "scrub": true
+  }
+}

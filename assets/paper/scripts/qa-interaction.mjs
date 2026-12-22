@@ -1,0 +1,45 @@
+import assert from 'node:assert/strict';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { mkdir, writeFile } from 'node:fs/promises';
+import { chromium } from 'playwright';
+await mkdir('qa-interaction',{recursive:true});
+const report={status:'running',checks:[],errors:[],requests:[]};
+const browser=await chromium.launch({channel:'chrome',headless:true});
+const context=await browser.newContext({viewport:{width:1366,height:768},offline:true,hasTouch:true});
+await context.route(/^https?:/,r=>{report.requests.push(r.request().url());return r.abort();});
+const page=await context.newPage();page.on('pageerror',e=>report.errors.push(e.message));
+const command=(name,...args)=>page.evaluate(({name,args})=>window.__CINEDECK__[name](...args),{name,args});
+const snapshot=()=>page.evaluate(()=>window.__CINEDECK__.snapshot());
+const click=()=>page.mouse.click(1020,450);
+try {
+  await page.goto(pathToFileURL(path.resolve('dist/presentation.html')).href);await page.waitForFunction(()=>window.__CINEDECK__);
+  assert.equal(await page.getByRole('button',{name:'进入演示',exact:true}).count(),0);
+  assert.equal(await page.getByRole('button',{name:'自动播放',exact:true}).count(),0);
+  await page.waitForTimeout(1000);assert.equal((await snapshot()).timeMs,0);assert.equal((await snapshot()).ambientMs,0);assert.equal((await snapshot()).clickSound.played,0);
+  report.checks.push('Opening waits on the first step with no entry, autoplay or unsolicited sound');
+  await click();assert.equal((await snapshot()).beatIndex,1);assert.equal((await snapshot()).mode,'speaker');
+  await page.waitForFunction(()=>window.__CINEDECK__.snapshot().timeMs===2600);
+  const held=await snapshot();await page.waitForTimeout(700);assert.equal((await snapshot()).timeMs,held.timeMs);assert.equal((await snapshot()).beatIndex,1);assert.equal((await snapshot()).ambientMs,held.ambientMs);
+  assert.equal((await snapshot()).clickSound.played,1);assert.equal((await snapshot()).clickSound.state,'running');
+  report.checks.push('One actual canvas click animates one step and then holds both clocks; audio is unlocked and played');
+  await page.getByRole('button',{name:'下一节',exact:true}).click();assert.equal((await snapshot()).beatIndex,2);
+  const footer=await page.locator('.footer').boundingBox();assert.ok(footer.width<360);
+  await page.screenshot({path:'qa-interaction/compact-desktop.png'});
+  report.checks.push('Compact floating toolbar replaces the old large controls without duplicate navigation');
+  await page.getByRole('button',{name:'静音点击音效',exact:true}).click();const mutedCount=(await snapshot()).clickSound.played;
+  await click();assert.equal((await snapshot()).clickSound.played,mutedCount);assert.equal((await snapshot()).clickSound.muted,true);
+  await page.getByRole('button',{name:'开启点击音效',exact:true}).click();await click();assert.ok((await snapshot()).clickSound.played>mutedCount);
+  report.checks.push('Mute suppresses subsequent click sounds and unmute restores feedback');
+  await command('step',0);await command('go',0,0);
+  await page.mouse.move(1000,450);await page.mouse.down();await page.mouse.move(1120,450);await page.mouse.up();assert.equal((await snapshot()).beatIndex,0);
+  await page.waitForTimeout(550);await command('go',2,2);
+  const slider=page.getByLabel('屋盖高度',{exact:true});await slider.focus();await page.keyboard.press('Home');assert.equal((await snapshot()).params.rise,40);assert.equal((await snapshot()).beatIndex,2);
+  report.checks.push('Dragging and changing a parameter do not accidentally advance the story');
+  await command('go',0,0);await page.setViewportSize({width:390,height:844});await page.touchscreen.tap(290,470);assert.equal((await snapshot()).beatIndex,1);
+  await command('go',2,2);await page.screenshot({path:'qa-interaction/compact-mobile.png',fullPage:true});
+  await command('next');assert.equal((await snapshot()).finished,true);await page.touchscreen.tap(290,470);assert.equal((await snapshot()).sceneIndex,0);assert.equal((await snapshot()).mode,'speaker');
+  report.checks.push('Native touchscreen taps advance once; replay remains manual');
+  assert.deepEqual(report.errors,[]);assert.deepEqual(report.requests,[]);report.status='passed';
+}catch(e){report.status='failed';report.failure=e.stack;process.exitCode=1;}
+finally{await browser.close();await writeFile('qa-interaction/report.json',JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report));}

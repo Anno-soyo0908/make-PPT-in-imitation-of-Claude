@@ -1,0 +1,769 @@
+{
+  "schemaVersion": "1.0",
+  "title": "光的旅程",
+  "subtitle": "从一次发光，到一次看见",
+  "seed": 73,
+  "audio": {
+    "frequencies": [
+      110,
+      146.83,
+      130.81,
+      164.81,
+      220
+    ],
+    "volume": 0.035
+  },
+  "scenes": [
+    {
+      "id": "emission",
+      "visual": "emitter",
+      "theme": "dark",
+      "layout": "left",
+      "eyebrow": "Ⅰ    /    发光",
+      "title": "光，从哪里来？",
+      "description": "一根细丝，藏在透镜后面。",
+      "notes": "灯丝、透镜和铜环为艺术化光学装置，抽出前镜用于观察内部。",
+      "transition": {
+        "type": "fade",
+        "durationMs": 1200
+      },
+      "grade": {
+        "bloom": 0.29,
+        "vignette": 0.29,
+        "exposure": 1
+      },
+      "camera": [
+        {
+          "atMs": 0,
+          "position": [
+            4.55,
+            1.79,
+            7.75
+          ],
+          "target": [
+            0,
+            -0.14,
+            0
+          ],
+          "fov": 38
+        },
+        {
+          "atMs": 1800,
+          "position": [
+            2.55,
+            0.79,
+            5.73
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ],
+          "fov": 36
+        },
+        {
+          "atMs": 4000,
+          "position": [
+            0.47,
+            0.23,
+            3.91
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ],
+          "fov": 32
+        }
+      ],
+      "beats": [
+        {
+          "id": "source",
+          "label": "一次发光",
+          "atMs": 0,
+          "holdMs": 2000,
+          "text": "点击画面，观察灯丝亮起。",
+          "layout": "left"
+        },
+        {
+          "id": "release",
+          "label": "能量释放",
+          "atMs": 1800,
+          "holdMs": 1800,
+          "text": "沿着亮起来的边缘，找出光源的位置。",
+          "copy": {
+            "eyebrow": "Ⅰ    /    升温",
+            "title": "灯丝亮了。",
+            "description": "光落在铜环上，也照亮了下方的导轨。"
+          },
+          "layout": "left"
+        },
+        {
+          "id": "follow",
+          "label": "跟随光",
+          "atMs": 4000,
+          "holdMs": 1700,
+          "text": "接下来，让白光穿过三棱镜。",
+          "copy": {
+            "eyebrow": "Ⅰ    /    特写",
+            "title": "靠近发光的细丝",
+            "description": "透镜向前滑开，露出一圈圈绕紧的灯丝。"
+          },
+          "layout": "caption",
+          "revealAtMs": 3020
+        }
+      ],
+      "cameraPath": "spline",
+      "lens": [
+        {
+          "atMs": 0,
+          "frame": [
+            0.68,
+            0.47
+          ],
+          "mobileFrame": [
+            0.5,
+            0.565
+          ],
+          "focusOffset": -0.48,
+          "blur": 4.8,
+          "exposure": 0.97
+        },
+        {
+          "atMs": 1800,
+          "frame": [
+            0.687,
+            0.465
+          ],
+          "mobileFrame": [
+            0.5,
+            0.565
+          ],
+          "focusOffset": -0.15,
+          "blur": 5.2,
+          "exposure": 0.89
+        },
+        {
+          "atMs": 4000,
+          "frame": [
+            0.5,
+            0.413
+          ],
+          "mobileFrame": [
+            0.5,
+            0.565
+          ],
+          "focusOffset": 0,
+          "blur": 6,
+          "exposure": 0.81
+        }
+      ],
+      "fitAspect": 1.41
+    },
+    {
+      "id": "refraction",
+      "visual": "prism",
+      "theme": "dark",
+      "layout": "right",
+      "eyebrow": "Ⅱ    /    入射",
+      "title": "白光遇上棱镜",
+      "description": "看左侧入射光与玻璃交界的亮点。",
+      "notes": "光束为折射与色散的概念示意，采用七条代表性颜色，不表示离散光谱或精确折射角。玻璃为示意材质，光路使用程序化几何。参考 OpenStax University Physics Volume 3 第 1 章几何光学。",
+      "transition": {
+        "type": "occlude",
+        "durationMs": 1300
+      },
+      "grade": {
+        "bloom": 0.37,
+        "vignette": 0.29,
+        "exposure": 1
+      },
+      "camera": [
+        {
+          "atMs": 0,
+          "position": [
+            -2.5,
+            1.22,
+            8.3
+          ],
+          "target": [
+            0.04,
+            -0.06,
+            0
+          ],
+          "fov": 38
+        },
+        {
+          "atMs": 1800,
+          "position": [
+            1.71,
+            1.16,
+            7.83
+          ],
+          "target": [
+            0.56,
+            -0.09,
+            0
+          ],
+          "fov": 39
+        },
+        {
+          "atMs": 3800,
+          "position": [
+            2.5,
+            0.57,
+            5.12
+          ],
+          "target": [
+            0.88,
+            0.04,
+            0
+          ],
+          "fov": 39
+        }
+      ],
+      "beats": [
+        {
+          "id": "enter",
+          "label": "进入棱镜",
+          "atMs": 0,
+          "holdMs": 1700,
+          "text": "穿过第二个界面，光会去哪里？",
+          "layout": "right"
+        },
+        {
+          "id": "spectrum",
+          "label": "色散",
+          "atMs": 1800,
+          "holdMs": 2000,
+          "text": "沿出射方向看，颜色逐渐分开。",
+          "copy": {
+            "eyebrow": "Ⅱ    /    色散",
+            "title": "一道光，许多色彩",
+            "description": "不同波长的光偏折角度不同。"
+          },
+          "layout": "right"
+        },
+        {
+          "id": "closer",
+          "label": "观察传播",
+          "atMs": 3800,
+          "holdMs": 1700,
+          "text": "下一幕用起伏表示场的变化。",
+          "copy": {
+            "eyebrow": "Ⅱ    /    出射",
+            "title": "沿一束光前行",
+            "description": "颜色的分布提示我们，光有不同的波长。"
+          },
+          "layout": "caption",
+          "revealAtMs": 2700
+        }
+      ],
+      "cameraPath": "spline",
+      "lens": [
+        {
+          "atMs": 0,
+          "frame": [
+            0.335,
+            0.485
+          ],
+          "mobileFrame": [
+            0.5,
+            0.565
+          ],
+          "focusOffset": -0.54,
+          "blur": 3,
+          "exposure": 1.05
+        },
+        {
+          "atMs": 1800,
+          "frame": [
+            0.346,
+            0.48
+          ],
+          "mobileFrame": [
+            0.5,
+            0.565
+          ],
+          "focusOffset": 0.04,
+          "blur": 1.25,
+          "exposure": 1.12
+        },
+        {
+          "atMs": 3800,
+          "frame": [
+            0.46,
+            0.42
+          ],
+          "mobileFrame": [
+            0.5,
+            0.565
+          ],
+          "focusOffset": 0,
+          "blur": 3.7,
+          "exposure": 1.08
+        }
+      ],
+      "fitAspect": 1.47
+    },
+    {
+      "id": "propagation",
+      "visual": "wave",
+      "theme": "dark",
+      "layout": "masthead",
+      "eyebrow": "Ⅲ    /    波动",
+      "title": "怎样看见波？",
+      "description": "曲面的高度代表场的幅值。",
+      "notes": "曲面是波动的空间隐喻，表示场的幅值，未表示光在水面上传播。真实电磁波具有电场与磁场。参考 OpenStax University Physics Volume 2 第 16 章电磁波。",
+      "transition": {
+        "type": "travel",
+        "durationMs": 1500
+      },
+      "grade": {
+        "bloom": 0.24,
+        "vignette": 0.29,
+        "exposure": 1
+      },
+      "camera": [
+        {
+          "atMs": 0,
+          "position": [
+            5.7,
+            5.95,
+            6.1
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ],
+          "fov": 45
+        },
+        {
+          "atMs": 2000,
+          "position": [
+            2.3,
+            1.17,
+            4.5
+          ],
+          "target": [
+            0,
+            -0.31,
+            0
+          ],
+          "fov": 54
+        },
+        {
+          "atMs": 4200,
+          "position": [
+            0.27,
+            1.58,
+            3.6
+          ],
+          "target": [
+            0,
+            -0.16,
+            0
+          ],
+          "fov": 49
+        }
+      ],
+      "beats": [
+        {
+          "id": "field",
+          "label": "观察波形",
+          "atMs": 0,
+          "holdMs": 1800,
+          "text": "沿着明亮的波峰看。",
+          "layout": "masthead"
+        },
+        {
+          "id": "travel",
+          "label": "沿途传播",
+          "atMs": 2000,
+          "holdMs": 1800,
+          "text": "波形向前传递。",
+          "copy": {
+            "eyebrow": "Ⅲ    /    传播",
+            "title": "波峰在移动",
+            "description": "观察同一位置的起伏。"
+          },
+          "layout": "masthead"
+        },
+        {
+          "id": "meet",
+          "label": "即将相遇",
+          "atMs": 4200,
+          "holdMs": 1700,
+          "text": "用一条剖线把起伏展开。",
+          "copy": {
+            "eyebrow": "Ⅲ    /    叠加",
+            "title": "两列波相遇，会更亮吗？",
+            "description": "先预测结果，再改变两列波的相位差。"
+          },
+          "layout": "masthead"
+        }
+      ],
+      "cameraPath": "spline",
+      "lens": [
+        {
+          "atMs": 0,
+          "frame": [
+            0.5,
+            0.65
+          ],
+          "mobileFrame": [
+            0.5,
+            0.565
+          ],
+          "focusOffset": 0,
+          "blur": 0,
+          "exposure": 1.12
+        },
+        {
+          "atMs": 2000,
+          "frame": [
+            0.5,
+            0.636
+          ],
+          "mobileFrame": [
+            0.5,
+            0.565
+          ],
+          "focusOffset": 0,
+          "blur": 3.5,
+          "exposure": 1.01
+        },
+        {
+          "atMs": 4200,
+          "frame": [
+            0.5,
+            0.63
+          ],
+          "mobileFrame": [
+            0.5,
+            0.565
+          ],
+          "focusOffset": 0,
+          "blur": 2.8,
+          "exposure": 0.96
+        }
+      ],
+      "fitAspect": 1.17
+    },
+    {
+      "id": "interference",
+      "visual": "interference",
+      "theme": "dark",
+      "layout": "left",
+      "eyebrow": "Ⅳ    /    干涉",
+      "title": "把两列波放在一起",
+      "description": "青色与金色代表同频、等幅的两列波。",
+      "notes": "理想同频等幅正弦波相加，合成振幅为 2A|cos(相位差/2)|。显示的相对强度使用 cos²(相位差/2) 并以相长干涉时归一化。相干性与振幅相等是假设。参考 OpenStax University Physics Volume 3 第 3 章干涉。",
+      "transition": {
+        "type": "occlude",
+        "durationMs": 1250
+      },
+      "grade": {
+        "bloom": 0.22,
+        "vignette": 0.29,
+        "exposure": 1
+      },
+      "parameters": [
+        {
+          "id": "phase",
+          "label": "相位差",
+          "min": -3.14,
+          "max": 3.14,
+          "step": 0.01,
+          "default": 0,
+          "unit": " rad"
+        },
+        {
+          "id": "amplitude",
+          "label": "单列波振幅",
+          "min": 0.2,
+          "max": 0.8,
+          "step": 0.05,
+          "default": 0.5,
+          "unit": ""
+        }
+      ],
+      "camera": [
+        {
+          "atMs": 0,
+          "position": [
+            2.7,
+            2.4,
+            10.4
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ],
+          "fov": 45
+        },
+        {
+          "atMs": 1800,
+          "position": [
+            1.3,
+            1.8,
+            10.1
+          ],
+          "target": [
+            0,
+            -0.15,
+            0
+          ],
+          "fov": 45
+        },
+        {
+          "atMs": 3600,
+          "position": [
+            0,
+            0.19,
+            10
+          ],
+          "target": [
+            0,
+            -0.15,
+            0
+          ],
+          "fov": 45
+        }
+      ],
+      "beats": [
+        {
+          "id": "two",
+          "label": "两列波",
+          "atMs": 0,
+          "holdMs": 1800,
+          "text": "比较两列波的峰和谷。",
+          "layout": "left"
+        },
+        {
+          "id": "sum",
+          "label": "合成结果",
+          "atMs": 1800,
+          "holdMs": 1800,
+          "text": "把相位差调至 3.14，看白线怎样变化。",
+          "copy": {
+            "eyebrow": "Ⅳ    /    求和",
+            "title": "波峰遇见波谷",
+            "description": "白线表示两列波的代数和。"
+          },
+          "layout": "left"
+        },
+        {
+          "id": "experiment",
+          "label": "调节相位",
+          "atMs": 3600,
+          "holdMs": 12000,
+          "text": "调振幅可比较波形高度。",
+          "copy": {
+            "eyebrow": "Ⅳ    /    实验",
+            "title": "你来决定亮度",
+            "description": "改变相位差，再看下一幕的阵列响应。"
+          },
+          "layout": "left"
+        }
+      ],
+      "cameraPath": "spline",
+      "parameterRevealMs": 1800,
+      "lens": [
+        {
+          "atMs": 0,
+          "frame": [
+            0.702,
+            0.46
+          ],
+          "mobileFrame": [
+            0.525,
+            0.565
+          ],
+          "focusOffset": 0,
+          "blur": 0,
+          "exposure": 1.1
+        },
+        {
+          "atMs": 1800,
+          "frame": [
+            0.702,
+            0.46
+          ],
+          "mobileFrame": [
+            0.525,
+            0.565
+          ],
+          "focusOffset": 0,
+          "blur": 0,
+          "exposure": 1.1
+        },
+        {
+          "atMs": 3600,
+          "frame": [
+            0.702,
+            0.46
+          ],
+          "mobileFrame": [
+            0.525,
+            0.565
+          ],
+          "focusOffset": 0,
+          "blur": 0,
+          "exposure": 1.1
+        }
+      ],
+      "fitAspect": 1.78
+    },
+    {
+      "id": "observation",
+      "visual": "sensor",
+      "theme": "dark",
+      "layout": "right",
+      "eyebrow": "Ⅴ    /    抵达",
+      "title": "光落在阵列上",
+      "description": "这一次，保留你在上一幕选定的相位差。",
+      "notes": "传感器阵列为概念艺术模型。方格亮度表示接收信号的示意分布，未模拟真实光电器件的量子效率、噪声或成像过程。 阵列柱高乘以干涉实验所选相位的 cos²(相位差/2)，以艺术化方式保持叙事因果，未模拟真实器件。",
+      "transition": {
+        "type": "fade",
+        "durationMs": 1400
+      },
+      "grade": {
+        "bloom": 0.28,
+        "vignette": 0.29,
+        "exposure": 1
+      },
+      "camera": [
+        {
+          "atMs": 0,
+          "position": [
+            4,
+            1.32,
+            8.1
+          ],
+          "target": [
+            0,
+            -0.38,
+            0
+          ],
+          "fov": 42
+        },
+        {
+          "atMs": 2300,
+          "position": [
+            3.84,
+            3.84,
+            8.35
+          ],
+          "target": [
+            0,
+            -0.69,
+            0
+          ],
+          "fov": 43
+        },
+        {
+          "atMs": 4200,
+          "position": [
+            0.2,
+            10.65,
+            4.5
+          ],
+          "target": [
+            0,
+            -1.03,
+            0
+          ],
+          "fov": 45
+        }
+      ],
+      "beats": [
+        {
+          "id": "arrive",
+          "label": "到达阵列",
+          "atMs": 0,
+          "holdMs": 1800,
+          "text": "观察中心与边缘的差异。",
+          "layout": "right"
+        },
+        {
+          "id": "record",
+          "label": "留下信号",
+          "atMs": 2300,
+          "holdMs": 1800,
+          "text": "相位差接近半个周期时，阵列趋于平坦。",
+          "copy": {
+            "eyebrow": "Ⅴ    /    响应",
+            "title": "亮度留下痕迹",
+            "description": "柱高记录各处的相对信号。"
+          },
+          "layout": "right"
+        },
+        {
+          "id": "return",
+          "label": "旅程继续",
+          "atMs": 4200,
+          "holdMs": 2000,
+          "text": "回到干涉实验，换一个相位再看。",
+          "copy": {
+            "eyebrow": "Ⅴ    /    回看",
+            "title": "一束光，留下了什么？",
+            "description": "从发光的细丝，到一整片明暗分布。"
+          },
+          "layout": "masthead"
+        }
+      ],
+      "cameraPath": "spline",
+      "lens": [
+        {
+          "atMs": 0,
+          "frame": [
+            0.36,
+            0.455
+          ],
+          "mobileFrame": [
+            0.5,
+            0.565
+          ],
+          "focusOffset": 0,
+          "blur": 3,
+          "exposure": 0.9
+        },
+        {
+          "atMs": 2300,
+          "frame": [
+            0.35,
+            0.44
+          ],
+          "mobileFrame": [
+            0.5,
+            0.565
+          ],
+          "focusOffset": 0,
+          "blur": 3,
+          "exposure": 0.98
+        },
+        {
+          "atMs": 4200,
+          "frame": [
+            0.5,
+            0.554
+          ],
+          "mobileFrame": [
+            0.5,
+            0.565
+          ],
+          "focusOffset": 0,
+          "blur": 2.5,
+          "exposure": 1.1
+        }
+      ],
+      "fitAspect": 1.62
+    }
+  ],
+  "interaction": {
+    "advanceOnClick": true
+  }
+}

@@ -1,0 +1,32 @@
+node_modules/
+dist/
+/releases/
+/my-deck/
+/demo/
+/archive/
+*.zip
+
+# Local verification and browser output
+.browser-tools/
+.validation/
+.verification/
+__pycache__/
+*.py[cod]
+qa/
+qa-*/
+test-results/
+playwright-report/
+
+# Local settings and credentials
+.env
+.env.*
+!.env.example
+.npmrc
+*.pem
+*.key
+*.pfx
+*.p12
+*.log
+*.tmp
+.DS_Store
+Thumbs.db

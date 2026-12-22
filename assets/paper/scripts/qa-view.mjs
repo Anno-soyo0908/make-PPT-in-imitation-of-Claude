@@ -1,0 +1,53 @@
+import assert from 'node:assert/strict';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { mkdir,writeFile } from 'node:fs/promises';
+import { chromium } from 'playwright';
+await mkdir('qa-view',{recursive:true});
+const report={status:'running',checks:[],errors:[],requests:[]};
+const browser=await chromium.launch({channel:'chrome',headless:true});
+const context=await browser.newContext({viewport:{width:1366,height:768},offline:true,hasTouch:true});
+await context.route(/^https?:/,route=>{report.requests.push(route.request().url());return route.abort();});
+const page=await context.newPage();page.on('pageerror',e=>report.errors.push(e.message));
+const snapshot=()=>page.evaluate(()=>window.__CINEDECK__.snapshot());
+try {
+  await page.goto(pathToFileURL(path.resolve('dist/presentation.html')).href);await page.waitForFunction(()=>window.__CINEDECK__);
+  const before=await snapshot(),pixels=await page.evaluate(()=>window.__CINEDECK__.captureCanvas());
+  await page.mouse.move(1080,420);await page.mouse.down();await page.mouse.move(850,470,{steps:12});await page.mouse.up();
+  const after=await snapshot();assert.notEqual(after.renderer.view.yaw,0);assert.notEqual(after.renderer.positionChecksum,before.renderer.positionChecksum);
+  assert.equal(after.timeMs,before.timeMs);assert.equal(after.beatIndex,before.beatIndex);assert.equal(after.clickSound.played,before.clickSound.played);
+  assert.notEqual(await page.evaluate(()=>window.__CINEDECK__.captureCanvas()),pixels);
+  report.checks.push('Real mouse drag rotates actual rendered pixels without advancing time, beat or click audio');
+  await page.getByRole('button',{name:'复位视角',exact:true}).click();assert.equal((await snapshot()).renderer.view.yaw,0);assert.equal((await snapshot()).renderer.positionChecksum,before.renderer.positionChecksum);
+  const steps=page.locator('.step-capsule button');assert.equal(await steps.count(),9);
+  for(let i=8;i>=0;i--){await steps.nth(i).click();const state=await snapshot();assert.equal(state.sceneIndex,Math.floor(i/3));assert.equal(state.beatIndex,i%3);}
+  report.checks.push('Reset restores the authored camera and every one of nine capsules seeks directly');
+  const slider=page.getByRole('slider',{name:'当前场景进度',exact:true});
+  const bounds=await slider.boundingBox();await page.mouse.click(bounds.x+bounds.width*.37,bounds.y+bounds.height/2);
+  const scrubbing=await snapshot();assert.ok(scrubbing.timeMs>0&&scrubbing.timeMs<2600);assert.ok(scrubbing.pauseReasons.includes('scrub'));
+  await page.waitForTimeout(500);assert.equal((await snapshot()).timeMs,scrubbing.timeMs);
+  await page.mouse.click(1020,430);await page.waitForFunction(()=>window.__CINEDECK__.snapshot().timeMs===2600);
+  assert.equal((await snapshot()).beatIndex,1);
+  report.checks.push('A native slider click reaches an intermediate shape, holds it, and the next canvas click finishes that interval');
+  await steps.nth(6).click();assert.ok(await page.getByLabel('屋盖高度',{exact:true}).isVisible());
+  await page.getByLabel('屋盖高度',{exact:true}).focus();await page.keyboard.press('Home');assert.equal((await snapshot()).params.rise,40);assert.equal((await snapshot()).beatIndex,0);
+  const lowHeight=(await snapshot()).renderer.morph.sectionHeight;
+  await page.keyboard.press('End');const highHeight=(await snapshot()).renderer.morph.sectionHeight;
+  assert.ok(highHeight>lowHeight+.5);assert.equal((await snapshot()).timeMs,0);report.entryHeights={low:lowHeight,high:highHeight};
+  report.checks.push('The parameter capsule changes actual geometry even at the start of its scene');
+  await steps.nth(8).click();await page.screenshot({path:'qa-view/desktop.png'});
+  await page.setViewportSize({width:390,height:844});
+  const client=await context.newCDPSession(page);const initial=await snapshot();
+  await client.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:290,y:470}]});
+  for(let i=1;i<=6;i++)await client.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:290-i*15,y:470+i*3}]});
+  await client.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+  assert.notEqual((await snapshot()).renderer.view.yaw,initial.renderer.view.yaw);assert.equal((await snapshot()).beatIndex,initial.beatIndex);
+  const resetBounds=await page.getByRole('button',{name:'复位视角',exact:true}).boundingBox();
+  await page.touchscreen.tap(resetBounds.x+resetBounds.width/2,resetBounds.y+resetBounds.height/2);assert.equal((await snapshot()).renderer.view.yaw,0);
+  const firstBounds=await steps.nth(0).boundingBox();await page.touchscreen.tap(firstBounds.x+firstBounds.width/2,firstBounds.y+firstBounds.height/2);assert.equal((await snapshot()).sceneIndex,0);
+  await page.getByRole('button',{name:'复位视角',exact:true}).click();await steps.nth(8).click();
+  await page.screenshot({path:'qa-view/mobile.png',fullPage:true});
+  report.checks.push('Native touch dragging rotates without swiping to another beat; capsule navigation stays usable afterwards');
+  assert.deepEqual(report.errors,[]);assert.deepEqual(report.requests,[]);report.status='passed';
+}catch(e){report.status='failed';report.failure=e.stack;process.exitCode=1;}
+finally{await browser.close();await writeFile('qa-view/report.json',JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report));}

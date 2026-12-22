@@ -1,0 +1,9 @@
+node_modules/
+dist/
+qa/
+qa-*/
+.env
+.env.*
+.npmrc
+*.log
+.browser-tools/

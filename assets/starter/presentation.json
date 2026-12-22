@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "1.0",
+  "title": "从点到连接",
+  "subtitle": "观察结构如何从关系中出现",
+  "seed": 42,
+  "scenes": [
+    {
+      "id": "points", "eyebrow": "观察 · 点", "title": "一个点，\n一种可能。",
+      "description": "单独观察，每个点只有位置。把视野展开，关系才有机会出现。",
+      "notes": "先观察单个点，再展开多个点。这里的点是概念示意，不代表实测数据。按右方向键逐步展开。",
+      "transition": { "type": "semantic", "durationMs": 1000 },
+      "beats": [
+        { "id": "one", "label": "一个点", "atMs": 0, "holdMs": 2200, "text": "从一个位置开始。" },
+        { "id": "many", "label": "多个点", "atMs": 1400, "holdMs": 1800, "text": "更多位置，带来更多可能。" },
+        { "id": "order", "label": "有序排列", "atMs": 2800, "holdMs": 2000, "text": "排列，让隐藏的秩序变得可见。" }
+      ]
+    },
+    {
+      "id": "structure", "eyebrow": "展开 · 空间", "title": "换个角度，\n看见结构。",
+      "description": "同一组点进入三维空间。位置和邻近关系共同构成可观察的结构。",
+      "notes": "二维点阵在转场中展开为三维晶格。三个节拍改变展开程度和观察角度，强调视角影响观察结果。",
+      "transition": { "type": "semantic", "durationMs": 1200 },
+      "beats": [
+        { "id": "depth", "label": "增加深度", "atMs": 0, "holdMs": 2000, "text": "平面展开，空间出现。" },
+        { "id": "rotate", "label": "改变视角", "atMs": 1500, "holdMs": 2000, "text": "视角变化，结构依然存在。" },
+        { "id": "release", "label": "打破排列", "atMs": 3000, "holdMs": 1800, "text": "当排列松开，距离成为新的线索。" }
+      ]
+    },
+    {
+      "id": "connections", "eyebrow": "探索 · 关系", "title": "连接规则，\n改变全局。",
+      "description": "调节连接距离。两点足够接近时连接，观察局部规则如何改变整个网络。",
+      "notes": "连接条件为三维欧氏距离小于阈值。节点由固定种子生成。连接数是示意网络的真实计算结果，不是现实系统统计。探索后可保留参数继续或恢复。",
+      "transition": { "type": "semantic", "durationMs": 1200 },
+      "parameter": { "id": "distance", "label": "连接距离", "min": 0.3, "max": 1.8, "step": 0.05, "default": 0.85, "unit": "" },
+      "beats": [
+        { "id": "local", "label": "邻近连接", "atMs": 0, "holdMs": 2200, "text": "一条简单规则，建立局部关系。" },
+        { "id": "network", "label": "网络出现", "atMs": 1300, "holdMs": 2500, "text": "每次连接，都在改变整体。" },
+        { "id": "explore", "label": "亲手探索", "atMs": 2600, "holdMs": 3500, "text": "拖动滑块，观察连接数量的变化。" }
+      ]
+    }
+  ]
+}
